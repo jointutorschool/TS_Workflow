@@ -1,0 +1,86 @@
+{
+  "name": "WhatsApp Support and Escalation",
+  "owner": "Operations",
+  "status": "ready_to_implement",
+  "primary_goal": "Resolve common TutorSchool issues quickly and escalate sensitive cases with full context.",
+  "triggers": [
+    "Inbound WhatsApp support message",
+    "Payment failed",
+    "Class missed",
+    "Tutor unavailable",
+    "Parent complaint",
+    "Tutor complaint",
+    "Low rating submitted"
+  ],
+  "support_categories": [
+    "payment",
+    "scheduling",
+    "profile",
+    "matching",
+    "class_quality",
+    "technical_issue",
+    "refund",
+    "account",
+    "other"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Classify support issue",
+      "agent": "Support Agent",
+      "logic": "Categorize issue, detect sentiment, urgency, and whether a refund/compliance risk exists."
+    },
+    {
+      "step": 2,
+      "action": "Create ticket",
+      "agent": "Support Agent",
+      "logic": "Create or update ticket linked to user, conversation, payment, class, or match."
+    },
+    {
+      "step": 3,
+      "action": "Send first response",
+      "agent": "Support Agent",
+      "logic": "Use approved support template and ask for missing details if needed."
+    },
+    {
+      "step": 4,
+      "action": "Resolve routine issue",
+      "agent": "Support Agent",
+      "logic": "Handle profile edits, scheduling clarification, basic payment status, and dashboard guidance."
+    },
+    {
+      "step": 5,
+      "action": "Escalate sensitive issue",
+      "agent": "Support Agent",
+      "logic": "Assign human owner for refund, quality complaint, safety issue, repeated absence, or angry customer."
+    },
+    {
+      "step": 6,
+      "action": "Close and learn",
+      "agent": "Product Intelligence Agent",
+      "logic": "Tag root cause and create product/ops insight if repeated."
+    }
+  ],
+  "automation_actions": [
+    "Create ticket",
+    "Send approved first response",
+    "Update ticket status",
+    "Assign owner",
+    "Create product insight"
+  ],
+  "human_approval_required_for": [
+    "Refunds",
+    "Tutor penalties",
+    "Account suspension",
+    "Public complaints",
+    "Safety or legal issues"
+  ],
+  "success_metrics": [
+    "First response time",
+    "Resolution time",
+    "Escalation rate",
+    "Repeat issue rate",
+    "CSAT after resolution"
+  ]
+}
+

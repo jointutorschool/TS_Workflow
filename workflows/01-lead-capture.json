@@ -1,0 +1,80 @@
+{
+  "name": "TutorSchool Lead Capture",
+  "owner": "Growth/Ops",
+  "status": "ready_to_implement",
+  "primary_goal": "Capture every tutor, parent, student, school, and institute lead into a single CRM with normalized fields and next action.",
+  "triggers": [
+    "WhatsApp inbound message",
+    "Website lead form submitted",
+    "Marketplace signup started",
+    "Manual CSV or Google Sheet import from cold outreach",
+    "Missed call or call log import"
+  ],
+  "inputs": [
+    "name",
+    "phone",
+    "role",
+    "city",
+    "source",
+    "message_text",
+    "campaign_id",
+    "created_at"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Detect lead type",
+      "agent": "Lead Capture Agent",
+      "logic": "Classify as tutor, parent, student, institute, school, partner, or unknown."
+    },
+    {
+      "step": 2,
+      "action": "Normalize profile",
+      "agent": "Lead Capture Agent",
+      "logic": "Clean phone number, infer city where possible, attach campaign/source, and detect language preference."
+    },
+    {
+      "step": 3,
+      "action": "Create or update CRM record",
+      "agent": "Lead Capture Agent",
+      "logic": "Upsert by phone. Preserve original source and append latest touchpoint."
+    },
+    {
+      "step": 4,
+      "action": "Score lead",
+      "agent": "Lead Capture Agent",
+      "logic": "Score intent from 0-100 using source, reply speed, completeness, role, city priority, and message content."
+    },
+    {
+      "step": 5,
+      "action": "Route next workflow",
+      "agent": "Lead Capture Agent",
+      "logic": "Tutor leads go to tutor onboarding. Parent/student leads go to student requirement intake. Institute/school leads go to B2B sales queue."
+    },
+    {
+      "step": 6,
+      "action": "Send first response",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Send approved WhatsApp template matching role and language."
+    }
+  ],
+  "automation_actions": [
+    "Create/update CRM lead",
+    "Create conversation record",
+    "Create next task",
+    "Send approved WhatsApp template",
+    "Notify owner for hot lead"
+  ],
+  "human_approval_required_for": [
+    "Changing lead status to rejected",
+    "Sending custom promise about income, student volume, or guaranteed result",
+    "Sharing partnership or enterprise proposal"
+  ],
+  "success_metrics": [
+    "100% leads captured",
+    "Median first response under 2 minutes",
+    "Lead type classification accuracy above 90%",
+    "Hot lead owner assignment under 5 minutes"
+  ]
+}
+

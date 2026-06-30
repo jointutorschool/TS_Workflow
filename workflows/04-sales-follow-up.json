@@ -1,0 +1,89 @@
+{
+  "name": "Sales Follow-Up Automation",
+  "owner": "Sales",
+  "status": "ready_to_implement",
+  "primary_goal": "Systematically follow up with tutors, parents, students, and institute leads until conversion, disqualification, or handoff.",
+  "triggers": [
+    "Lead created",
+    "No reply after first message",
+    "Profile incomplete",
+    "Payment pending",
+    "Trial scheduled",
+    "Trial completed",
+    "Lead marked hot"
+  ],
+  "cadence": [
+    {
+      "after": "0 minutes",
+      "message": "Immediate context-specific first response"
+    },
+    {
+      "after": "4 hours",
+      "message": "Helpful reminder with one clear question"
+    },
+    {
+      "after": "24 hours",
+      "message": "Benefit-led follow-up"
+    },
+    {
+      "after": "3 days",
+      "message": "Final soft follow-up and opt-out"
+    },
+    {
+      "after": "7 days",
+      "message": "Nurture content or city/subject update"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Select follow-up path",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Choose tutor onboarding, parent requirement, trial conversion, payment, or nurture path."
+    },
+    {
+      "step": 2,
+      "action": "Generate message from approved template",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Personalize using name, city, subject, last action, and next required step."
+    },
+    {
+      "step": 3,
+      "action": "Send or queue message",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Respect WhatsApp template/session rules and quiet hours."
+    },
+    {
+      "step": 4,
+      "action": "Update lead status",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Set next follow-up time, stage, and owner."
+    },
+    {
+      "step": 5,
+      "action": "Escalate hot or risky cases",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Notify owner when a lead has high intent, payment issue, complaint, or special request."
+    }
+  ],
+  "automation_actions": [
+    "Send approved WhatsApp messages",
+    "Create next follow-up task",
+    "Update stage and owner",
+    "Notify team member"
+  ],
+  "human_approval_required_for": [
+    "Custom price or discount",
+    "Guarantee of student leads or tutor income",
+    "Refund commitment",
+    "Contractual promise"
+  ],
+  "success_metrics": [
+    "Reply rate",
+    "Contacted to qualified rate",
+    "Qualified to converted rate",
+    "Payment recovery rate",
+    "Lost reason distribution"
+  ]
+}
+

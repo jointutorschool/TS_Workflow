@@ -1,0 +1,81 @@
+{
+  "name": "Localized Marketing Content Engine",
+  "owner": "Marketing",
+  "status": "ready_to_implement",
+  "primary_goal": "Generate weekly localized campaigns for private tutor acquisition and parent demand in Tier-2/Tier-3 India.",
+  "triggers": [
+    "Weekly Monday planning run",
+    "New priority city added",
+    "Subject demand spike",
+    "Exam season campaign",
+    "Low tutor supply in city/subject"
+  ],
+  "content_channels": [
+    "WhatsApp broadcast",
+    "WhatsApp group outreach",
+    "Instagram posts",
+    "Facebook posts",
+    "Landing page sections",
+    "Cold outreach scripts",
+    "Tutor referral messages"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Analyze supply and demand gaps",
+      "agent": "Marketing Agent",
+      "logic": "Find cities, localities, subjects, and grades where tutor supply or student demand needs growth."
+    },
+    {
+      "step": 2,
+      "action": "Create campaign brief",
+      "agent": "Marketing Agent",
+      "logic": "Define audience, message, offer, channel, CTA, and success metric."
+    },
+    {
+      "step": 3,
+      "action": "Generate content variants",
+      "agent": "Marketing Agent",
+      "logic": "Create Hindi/English or regional-language friendly copy for approved channels."
+    },
+    {
+      "step": 4,
+      "action": "Submit approval task",
+      "agent": "Marketing Agent",
+      "logic": "Queue public posts and new claims for human review."
+    },
+    {
+      "step": 5,
+      "action": "Publish or schedule approved content",
+      "agent": "Marketing Agent",
+      "logic": "Publish only after approval unless the template is pre-approved."
+    },
+    {
+      "step": 6,
+      "action": "Measure results",
+      "agent": "Analytics Agent",
+      "logic": "Attribute leads by campaign ID and update weekly performance."
+    }
+  ],
+  "automation_actions": [
+    "Generate campaign briefs",
+    "Generate draft content",
+    "Create approval task",
+    "Schedule approved template messages",
+    "Attach campaign IDs to leads"
+  ],
+  "human_approval_required_for": [
+    "Publishing new public content",
+    "Claims about earnings, ranks, learning outcomes, or guarantees",
+    "Ad spend",
+    "Partnership messaging"
+  ],
+  "success_metrics": [
+    "Tutor leads by city",
+    "Parent/student leads by city",
+    "Cost per qualified lead",
+    "Lead to onboarding conversion",
+    "Campaign reply rate"
+  ]
+}
+

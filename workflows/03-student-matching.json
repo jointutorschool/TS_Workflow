@@ -1,0 +1,101 @@
+{
+  "name": "Student Requirement Intake and Tutor Matching",
+  "owner": "Sales/Ops",
+  "status": "ready_to_implement",
+  "primary_goal": "Capture parent/student requirements and recommend the best tutor shortlist quickly.",
+  "triggers": [
+    "Parent or student lead captured",
+    "Student posts requirement",
+    "Sales team creates match request",
+    "Tutor unavailable or match failed"
+  ],
+  "requirement_fields": [
+    "student_name",
+    "parent_name",
+    "phone",
+    "city",
+    "locality",
+    "grade",
+    "board",
+    "subject",
+    "mode",
+    "preferred_language",
+    "budget",
+    "days_available",
+    "time_slots",
+    "learning_goal",
+    "urgency",
+    "special_needs",
+    "trial_class_required"
+  ],
+  "matching_weights": {
+    "subject_grade_fit": 25,
+    "location_or_online_fit": 15,
+    "availability_fit": 15,
+    "budget_fit": 15,
+    "language_fit": 10,
+    "experience_and_rating": 10,
+    "response_speed": 5,
+    "vygot_compatibility": 5
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": "Collect requirement",
+      "agent": "Matching Agent",
+      "logic": "Ask short WhatsApp questions and write a match request."
+    },
+    {
+      "step": 2,
+      "action": "Generate tutor shortlist",
+      "agent": "Matching Agent",
+      "logic": "Rank active tutors using matching weights and exclude unavailable tutors."
+    },
+    {
+      "step": 3,
+      "action": "Check tutor availability",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Ask top tutors to confirm availability and fee."
+    },
+    {
+      "step": 4,
+      "action": "Send shortlist to parent",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Send up to 3 approved tutor options with concise fit reasons."
+    },
+    {
+      "step": 5,
+      "action": "Schedule trial or first class",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Coordinate slots and create calendar/task records."
+    },
+    {
+      "step": 6,
+      "action": "Collect outcome",
+      "agent": "Support Agent",
+      "logic": "After trial/class, ask parent and tutor for outcome and next step."
+    }
+  ],
+  "automation_actions": [
+    "Create match request",
+    "Rank tutors",
+    "Send availability requests",
+    "Send approved shortlist",
+    "Create follow-up tasks",
+    "Record match outcome"
+  ],
+  "human_approval_required_for": [
+    "Overriding match rank for commercial reasons",
+    "Offering discount",
+    "Refund or cancellation decision",
+    "Sensitive student issue"
+  ],
+  "success_metrics": [
+    "Time to first shortlist",
+    "Shortlist acceptance rate",
+    "Trial scheduled rate",
+    "Trial to paid conversion",
+    "Match success rate after 14 days"
+  ]
+}
+

@@ -1,0 +1,88 @@
+{
+  "name": "Daily and Weekly Analytics",
+  "owner": "Founder/Ops",
+  "status": "ready_to_implement",
+  "primary_goal": "Give the team a daily operating view and weekly decision view across marketing, sales, product, and operations.",
+  "triggers": [
+    "Daily at 9:00 AM",
+    "Weekly Monday at 10:00 AM",
+    "End of campaign",
+    "Manual founder request"
+  ],
+  "daily_report_sections": [
+    "New leads by type",
+    "Tutor leads by city and subject",
+    "Tutor onboarding funnel",
+    "Parent/student requirements",
+    "Matches created",
+    "Trials scheduled",
+    "Payments collected",
+    "Support tickets opened and resolved",
+    "Hot follow-ups due today",
+    "Risks and escalations"
+  ],
+  "weekly_report_sections": [
+    "Revenue",
+    "Growth by city",
+    "Marketing campaigns",
+    "Sales conversion",
+    "Tutor supply quality",
+    "Student demand gaps",
+    "Matching performance",
+    "Support themes",
+    "Product backlog insights",
+    "Next week priorities"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Fetch metrics",
+      "agent": "Analytics Agent",
+      "logic": "Pull counts, conversion rates, revenue, SLA, and trends from CRM and product events."
+    },
+    {
+      "step": 2,
+      "action": "Detect anomalies",
+      "agent": "Analytics Agent",
+      "logic": "Flag sudden drops in lead volume, onboarding, payments, matching success, or support SLA."
+    },
+    {
+      "step": 3,
+      "action": "Generate summary",
+      "agent": "Analytics Agent",
+      "logic": "Write concise operating summary with actions, owners, and due dates."
+    },
+    {
+      "step": 4,
+      "action": "Send report",
+      "agent": "Analytics Agent",
+      "logic": "Send to founder/team WhatsApp group or email."
+    },
+    {
+      "step": 5,
+      "action": "Create tasks",
+      "agent": "Analytics Agent",
+      "logic": "Create tasks for overdue follow-ups, underperforming campaigns, and unresolved escalations."
+    }
+  ],
+  "automation_actions": [
+    "Generate daily report",
+    "Generate weekly report",
+    "Create tasks",
+    "Notify owners",
+    "Update dashboards"
+  ],
+  "human_approval_required_for": [
+    "Changing team goals",
+    "Changing ad budgets",
+    "Changing city expansion priorities",
+    "Changing pricing"
+  ],
+  "success_metrics": [
+    "Report delivery reliability",
+    "Task completion rate",
+    "Founder review completion",
+    "KPI improvement week over week"
+  ]
+}
+

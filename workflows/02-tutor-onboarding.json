@@ -1,0 +1,96 @@
+{
+  "name": "Private Tutor Onboarding",
+  "owner": "Tutor Supply/Ops",
+  "status": "ready_to_implement",
+  "primary_goal": "Convert qualified private tutor leads into verified, searchable, active tutors on TutorSchool.",
+  "triggers": [
+    "New lead classified as tutor",
+    "Tutor submits marketplace signup",
+    "Cold outreach tutor replies positively",
+    "Tutor profile incomplete for more than 24 hours"
+  ],
+  "qualification_fields": [
+    "full_name",
+    "phone",
+    "city",
+    "locality",
+    "subjects",
+    "grades",
+    "boards",
+    "teaching_mode",
+    "languages",
+    "experience_years",
+    "hourly_fee",
+    "monthly_fee",
+    "availability",
+    "qualification",
+    "demo_video_url",
+    "id_verification_status",
+    "payment_details_status"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Send tutor interest confirmation",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Ask if tutor wants home tuition, online tuition, or both."
+    },
+    {
+      "step": 2,
+      "action": "Collect core profile",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Ask only 3-4 questions per WhatsApp message to reduce dropoff."
+    },
+    {
+      "step": 3,
+      "action": "Score tutor quality",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Score from 0-100 based on subject demand, city priority, experience, pricing fit, response quality, availability, and profile completeness."
+    },
+    {
+      "step": 4,
+      "action": "Request verification assets",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Collect ID, qualification proof, profile photo, short intro, and demo video."
+    },
+    {
+      "step": 5,
+      "action": "Create approval task",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Human approves tutor before public activation."
+    },
+    {
+      "step": 6,
+      "action": "Publish profile after approval",
+      "agent": "Tutor Acquisition Agent",
+      "logic": "Update marketplace profile status to active and add searchable tags."
+    },
+    {
+      "step": 7,
+      "action": "Send activation message",
+      "agent": "Sales Follow-Up Agent",
+      "logic": "Explain how the tutor gets matched, how payments work, and what improves ranking."
+    }
+  ],
+  "automation_actions": [
+    "Create tutor record",
+    "Update profile completeness",
+    "Send WhatsApp onboarding sequence",
+    "Create human review task",
+    "Tag tutor by subject, grade, city, locality, fee band, and mode"
+  ],
+  "human_approval_required_for": [
+    "Approving tutor for public marketplace",
+    "Rejecting tutor",
+    "Changing commission or subscription terms",
+    "Exception pricing"
+  ],
+  "success_metrics": [
+    "Tutor profile completion rate",
+    "Time from lead to active tutor",
+    "Verification completion rate",
+    "Active tutors by city and subject",
+    "Tutor response rate"
+  ]
+}
+

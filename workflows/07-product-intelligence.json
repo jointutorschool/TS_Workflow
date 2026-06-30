@@ -1,0 +1,67 @@
+{
+  "name": "Product Intelligence and Feedback Loop",
+  "owner": "Product",
+  "status": "ready_to_implement",
+  "primary_goal": "Convert market, sales, support, and learning data into prioritized product decisions for TutorSchool and VYGOT.",
+  "triggers": [
+    "Support ticket closed",
+    "Sales lead lost",
+    "Tutor onboarding dropoff",
+    "Match failed",
+    "Payment failed",
+    "Low rating",
+    "Weekly product review"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Extract insight",
+      "agent": "Product Intelligence Agent",
+      "logic": "Summarize friction, affected user type, impact, and evidence."
+    },
+    {
+      "step": 2,
+      "action": "Classify issue",
+      "agent": "Product Intelligence Agent",
+      "logic": "Classify as bug, UX friction, missing feature, pricing objection, trust issue, supply gap, demand gap, or VYGOT signal opportunity."
+    },
+    {
+      "step": 3,
+      "action": "Score priority",
+      "agent": "Product Intelligence Agent",
+      "logic": "Score based on revenue impact, user count, frequency, urgency, and implementation effort."
+    },
+    {
+      "step": 4,
+      "action": "Create backlog item",
+      "agent": "Product Intelligence Agent",
+      "logic": "Create task with problem statement, evidence, expected outcome, owner suggestion, and metric."
+    },
+    {
+      "step": 5,
+      "action": "Weekly product digest",
+      "agent": "Product Intelligence Agent",
+      "logic": "Send top issues, opportunities, and roadmap recommendations to founders."
+    }
+  ],
+  "automation_actions": [
+    "Create backlog item",
+    "Tag issue source",
+    "Attach evidence",
+    "Generate weekly digest"
+  ],
+  "human_approval_required_for": [
+    "Roadmap changes",
+    "Feature commitment to customers",
+    "Pricing or policy changes",
+    "Public release notes"
+  ],
+  "success_metrics": [
+    "Top issue recurrence",
+    "Onboarding dropoff reduction",
+    "Match failure reduction",
+    "Support issue reduction",
+    "Feature adoption"
+  ]
+}
+
